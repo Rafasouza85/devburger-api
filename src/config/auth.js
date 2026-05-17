@@ -1,6 +1,4 @@
-export default{
-    secret: '975359016138b0223ab789505f7dbeca',
-    expiresIn: '30d',
+export default {
+    secret: process.env.JWT_SECRET,
+    expiresIn: process.env.JWT_EXPIRES_IN,
 };
-
-/*site md5 - devburger-api*/ 

@@ -18,10 +18,14 @@ class ProductController {
             return response.status(400).json({ error: err.errors });
         }
 
-        const { admin: isAdmin } = await User.findByPk(request.userId);
+        const userFound = await User.findByPk(request.userId);
 
-        if (!isAdmin) {
+        if (!userFound || !userFound.admin) {
             return response.status(401).json();
+        }
+
+        if (!request.file) {
+            return response.status(400).json({ error: 'Image file is required' });
         }
 
         const { filename: path } = request.file;
@@ -53,9 +57,9 @@ class ProductController {
             return response.status(400).json({ error: err.errors });
         }
 
-        const { admin: isAdmin } = await User.findByPk(request.userId);
+        const userFound = await User.findByPk(request.userId);
 
-        if (!isAdmin) {
+        if (!userFound || !userFound.admin) {
             return response.status(401).json();
         }
 

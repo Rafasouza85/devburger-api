@@ -40,7 +40,7 @@ class SessionController {
 
         }
 
-        return response.status(201).json({
+        return response.status(200).json({
             id: user.id,
             name: user.name,
             email,

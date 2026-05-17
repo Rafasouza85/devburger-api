@@ -19,7 +19,7 @@ function authMiddleware(request, response, next) {
             request.userName = decoded.name;
         });
     } catch (err) {
-        return response.status(401).json({ error: err.errors });
+        return response.status(401).json({ error: 'Invalid token' });
     }
 
     return next();
